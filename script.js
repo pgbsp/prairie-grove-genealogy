@@ -7,116 +7,61 @@
 // to find the information needed for the family activity.
 
 const people = [
-  {
-    id: "caledonia",
-    name: "Caledonia Borden Brandenburg",
-    zone: "children"
-  },
-  {
-    id: "paschal",
-    name: "Paschal P. Borden",
-    zone: "unrelated"
-  },
-  {
-    id: "mary-jane",
-    name: "Mary Jane West",
-    zone: "spouses"
-  },
-  {
-    id: "thomas",
-    name: "Thomas C. Borden",
-    zone: "children"
-  },
-  {
-    id: "sarah",
-    name: "Sarah C. Rogers",
-    zone: "spouses"
-  },
-  {
-    id: "john-w",
-    name: "John W. Borden",
-    zone: "children"
-  },
-  {
-    id: "archibald",
-    name: "Archibald Borden",
-    zone: "central"
-  },
-  {
-    id: "julia",
-    name: "Julia Borden",
-    zone: "children"
-  },
-  {
-    id: "mary-e",
-    name: "Mary E. Maguerter",
-    zone: "spouses"
-  },
-  {
-    id: "william-l",
-    name: "William L. Borden",
-    zone: "children"
-  },
-  {
-    id: "lavena",
-    name: "Lavena Borden",
-    zone: "children"
-  },
-  {
-    id: "reynolds",
-    name: "Reynolds Bascom Borden",
-    zone: "children"
-  }
+  { id: "caledonia", name: "Caledonia Anne Borden Brandenburg", zone: "children" },
+  { id: "paschal", name: "Paschal P. Borden", zone: "unrelated" },
+  { id: "mary-jane", name: "Mary Jane West", zone: "spouses" },
+  { id: "thomas", name: "Thomas C. Borden", zone: "children" },
+  { id: "sarah", name: "Sarah C. Rogers", zone: "spouses" },
+  { id: "john-w", name: "John W. Borden", zone: "children" },
+  { id: "archibald", name: "Archibald Borden", zone: "central" },
+  { id: "julia", name: "Julia Elizabeth Borden", zone: "children" },
+  { id: "mary-e", name: "Mary E. McWhorten", zone: "spouses" },
+  { id: "william-l", name: "William L. Borden", zone: "children" },
+  { id: "lavena", name: "Rachel Lavena Borden Settle", zone: "children" },
+  { id: "reynold", name: "Reynold Bascom Borden", zone: "children" }
 ];
-
-
-// =========================================
-// EVIDENCE COLLECTION
-// =========================================
-
-// Image paths assume an "images" folder in the same
-// folder as index.html, styles.css, and script.js.
-//
-// Replace the example filenames below with the exact
-// filenames of the document images you add.
 
 const evidence = [
   {
     id: "family-record",
-    title: "Archibald Borden: Family Record",
+    title: "Family Record",
     summary: "A record containing information about Archibald Borden and his immediate family.",
     image: "images/archibald-family-record.jpg",
-    caption: "Family information attributed to the 1911 Arkansas Confederate Census.",
-    source: "Luginbuel Funeral Home, “Archibald Borden.” The online entry includes information attributed to the 1911 Arkansas Confederate Census. It is a secondary compilation, not the original census image."
+    caption: "Family information attributed to the 1860 United States Federal Census",
+    source: "National Archives and Records Administration"
   },
-
   {
     id: "caledonia-account",
     title: "A Daughter's Recollection",
     summary: "A personal account describing the days surrounding the Battle of Prairie Grove.",
     image: "images/caledonia-recollection.jpg",
-    caption: "Recollections of Caldonia Ann Borden Brandenburg.",
+    caption: "Caldonia Ann Borden Brandenburg was nine years old when the Battle of Prairie Grove raged around her family's home on the southeast side of the battlefield. This is her memory of the battle:",
     source: "National Park Service, “(H)our History Lesson: Civil War at Our Doorstep, Remembering Prairie Grove,” Document 2. The account was compiled by Eve Brandenburg Acuff in 1982 from earlier notes and conversations."
   },
-
   {
     id: "nancy-morton",
     title: "Families in the Cellar",
     summary: "A civilian recollection listing people who sought shelter during the battle.",
     image: "images/nancy-morton-account.jpg",
-    caption: "Account of Nancy Morton Staples.",
+    caption: "Nancy Morton Staples was 31 years old and living on the southwest side of the Prairie Grove Battlefield at the time of the conflict. This is her account:.",
     source: "National Park Service, Teaching with Historic Places, civilian recollections of the Battle of Prairie Grove."
   },
-
   {
     id: "paschal-borden",
     title: "Another Borden Family",
-    summary: "A historical biography documenting a different Borden family line.",
+    summary: "A historical record containing the Borden name.",
     image: "images/paschal-borden-record.jpg",
-    caption: "Biographical record for Paschal Pavolo Borden.",
-    source: "Texas State Historical Association, “Borden, Paschal Pavolo.”"
+    caption: "Census record for Paschal Pavolo Borden.",
+    source: "National Archives and Records Administration."
+  },  
+  {
+    id: "family-record",
+    title: "Family Record",
+    summary: "A record containing information about Archibald Borden and his immediate family.",
+    image: "images/archibald-family-record-1870.jpg",
+    caption: "Family information attributed to the 1870 United States Federal Census",
+    source: "National Archives and Records Administration"
   },
-
   {
     id: "archibald-obituary",
     title: "The Obituary of Archibald Borden",
@@ -127,11 +72,6 @@ const evidence = [
   }
 ];
 
-
-// =========================================
-// EVIDENCE DISPLAY
-// =========================================
-
 function renderEvidence() {
   const list = document.getElementById("evidence-list");
 
@@ -141,7 +81,6 @@ function renderEvidence() {
 
     const summary = document.createElement("summary");
     summary.className = "evidence-toggle";
-
     summary.innerHTML = `
       <span>
         <span class="evidence-heading">${item.title}</span>
@@ -166,8 +105,6 @@ function renderEvidence() {
     image.alt = item.caption;
     image.loading = "lazy";
 
-    // If an image has not been added yet, show a helpful
-    // placeholder instead of a broken image icon.
     image.addEventListener("error", () => {
       image.remove();
 
@@ -191,7 +128,6 @@ function renderEvidence() {
 
     const sourceLabel = document.createElement("strong");
     sourceLabel.textContent = "Source: ";
-
     source.appendChild(sourceLabel);
     source.appendChild(document.createTextNode(item.source));
 
@@ -199,45 +135,31 @@ function renderEvidence() {
     content.appendChild(caption);
     content.appendChild(frame);
     content.appendChild(source);
-
     details.appendChild(summary);
     details.appendChild(content);
-
     list.appendChild(details);
   });
 }
 
-
-// =========================================
-// FAMILY ACTIVITY
-// =========================================
-
 const bank = document.getElementById("people-bank");
 const feedback = document.getElementById("activity-feedback");
 const remainingCount = document.getElementById("remaining-count");
-
 let selectedId = null;
-
 
 function personCard(person, placed = false) {
   const card = document.createElement("button");
-
   card.type = "button";
   card.className = `person-card${placed ? " placed" : ""}`;
   card.draggable = true;
   card.dataset.personId = person.id;
-
   card.setAttribute(
     "aria-label",
-    `${person.name}. ${placed
-      ? "Select to return to people to place."
-      : "Select to place."}`
+    `${person.name}. ${placed ? "Select to return to people to place." : "Select to place."}`
   );
 
   const name = document.createElement("span");
   name.className = "person-name";
   name.textContent = person.name;
-
   card.appendChild(name);
 
   card.addEventListener("click", () => {
@@ -245,14 +167,12 @@ function personCard(person, placed = false) {
       returnToBank(person.id);
       return;
     }
-
     selectPerson(person.id);
   });
 
   card.addEventListener("dragstart", event => {
     event.dataTransfer.setData("text/plain", person.id);
     event.dataTransfer.effectAllowed = "move";
-
     selectedId = person.id;
     document.querySelectorAll(".people-bank .person-card").forEach(item => {
       item.classList.toggle("selected", item.dataset.personId === selectedId);
@@ -260,16 +180,18 @@ function personCard(person, placed = false) {
   });
 
   card.addEventListener("dragend", () => {
-    card.classList.toggle("selected", selectedId === person.id);
+    // Clear drag selection if the card was not successfully placed.
+    if (document.querySelector(`.drop-area .person-card[data-person-id="${person.id}"]`)) {
+      selectedId = null;
+    }
+    card.classList.remove("selected");
   });
 
   return card;
 }
 
-
 function renderBank() {
   bank.innerHTML = "";
-
   const placedIds = new Set(
     [...document.querySelectorAll(".drop-area .person-card")]
       .map(card => card.dataset.personId)
@@ -279,132 +201,80 @@ function renderBank() {
     .filter(person => !placedIds.has(person.id))
     .forEach(person => {
       const card = personCard(person);
-
-      if (person.id === selectedId) {
-        card.classList.add("selected");
-      }
-
+      if (person.id === selectedId) card.classList.add("selected");
       bank.appendChild(card);
     });
 
-  remainingCount.textContent =
-    `${people.length - placedIds.size} remaining`;
+  remainingCount.textContent = `${people.length - placedIds.size} remaining`;
 }
-
 
 function updateEmptyHints() {
   document.querySelectorAll(".drop-area").forEach(area => {
     const hint = area.querySelector(".empty-hint");
-
-    if (hint) {
-      hint.hidden =
-        area.querySelectorAll(".person-card").length > 0;
-    }
+    if (hint) hint.hidden = area.querySelectorAll(".person-card").length > 0;
   });
 }
 
-
 function selectPerson(id) {
   selectedId = selectedId === id ? null : id;
-
-  document.querySelectorAll(
-    ".people-bank .person-card"
-  ).forEach(card => {
-    card.classList.toggle(
-      "selected",
-      card.dataset.personId === selectedId
-    );
+  document.querySelectorAll(".people-bank .person-card").forEach(card => {
+    card.classList.toggle("selected", card.dataset.personId === selectedId);
   });
 
   feedback.className = "activity-feedback";
-
   feedback.textContent = selectedId
     ? `Selected ${people.find(person => person.id === selectedId).name}. Now choose a placement area.`
     : "Selection cleared.";
 }
 
-
 function placePerson(id, zone) {
   const person = people.find(item => item.id === id);
-
   if (!person) return;
 
-  const target = document.querySelector(
-    `.drop-area[data-zone="${zone}"]`
-  );
-
+  const target = document.querySelector(`.drop-area[data-zone="${zone}"]`);
   if (!target) return;
 
-  // Only one person can occupy the central figure area.
   if (zone === "central") {
     const existing = target.querySelector(".person-card");
-
-    if (existing) {
-      returnToBank(existing.dataset.personId);
-    }
+    if (existing) existing.remove();
   }
 
-  // Remove the card from its previous placement, if any.
   const previous = document.querySelector(
     `.drop-area .person-card[data-person-id="${id}"]`
   );
-
-  if (previous) {
-    previous.remove();
-  }
+  if (previous) previous.remove();
 
   target.appendChild(personCard(person, true));
-
   selectedId = null;
-
   updateEmptyHints();
   renderBank();
-
   feedback.className = "activity-feedback";
-  feedback.textContent =
-    `${person.name} placed. Continue with the other names.`;
+  feedback.textContent = `${person.name} placed. Continue with the other names.`;
 }
-
 
 function returnToBank(id) {
   const card = document.querySelector(
     `.drop-area .person-card[data-person-id="${id}"]`
   );
-
-  if (card) {
-    card.remove();
-  }
+  if (card) card.remove();
 
   selectedId = null;
-
   updateEmptyHints();
   renderBank();
-
   feedback.className = "activity-feedback";
-  feedback.textContent =
-    "The name has been returned to the people list.";
+  feedback.textContent = "The name has been returned to the people list.";
 }
-
 
 function setupDropZones() {
   document.querySelectorAll(".drop-area").forEach(area => {
-
     area.addEventListener("click", () => {
-      if (selectedId) {
-        placePerson(selectedId, area.dataset.zone);
-      }
+      if (selectedId) placePerson(selectedId, area.dataset.zone);
     });
 
     area.addEventListener("keydown", event => {
-      if (event.target !== area || (event.key !== "Enter" && event.key !== " ")) {
-        return;
-      }
-
+      if (event.target !== area || (event.key !== "Enter" && event.key !== " ")) return;
       event.preventDefault();
-
-      if (selectedId) {
-        placePerson(selectedId, area.dataset.zone);
-      }
+      if (selectedId) placePerson(selectedId, area.dataset.zone);
     });
 
     area.addEventListener("dragover", event => {
@@ -412,28 +282,16 @@ function setupDropZones() {
       area.classList.add("drag-over");
     });
 
-    area.addEventListener("dragleave", () => {
-      area.classList.remove("drag-over");
-    });
+    area.addEventListener("dragleave", () => area.classList.remove("drag-over"));
 
     area.addEventListener("drop", event => {
       event.preventDefault();
-
       area.classList.remove("drag-over");
-
       const id = event.dataTransfer.getData("text/plain");
-
-      if (id) {
-        placePerson(id, area.dataset.zone);
-      }
+      if (id) placePerson(id, area.dataset.zone);
     });
   });
 }
-
-
-// =========================================
-// CHECK ANSWERS
-// =========================================
 
 function checkAnswers() {
   let correct = 0;
@@ -443,115 +301,59 @@ function checkAnswers() {
     const card = document.querySelector(
       `.drop-area .person-card[data-person-id="${person.id}"]`
     );
-
-    if (
-      card &&
-      card.closest(".drop-area").dataset.zone === person.zone
-    ) {
-      correct++;
-    }
+    if (card && card.closest(".drop-area").dataset.zone === person.zone) correct++;
   });
 
   if (correct === total) {
     feedback.className = "activity-feedback success";
-
     feedback.textContent =
       "Well done. You have placed all the people according to the relationships supported by the evidence.";
   } else {
     feedback.className = "activity-feedback try-again";
-
     feedback.textContent =
       `${correct} of ${total} names are correctly placed. Revisit the evidence and try again. Remember: a shared surname does not establish a family relationship.`;
   }
 }
 
-
-// =========================================
-// RESET ACTIVITY
-// =========================================
-
 function resetActivity() {
-  document.querySelectorAll(
-    ".drop-area .person-card"
-  ).forEach(card => {
-    card.remove();
-  });
-
+  document.querySelectorAll(".drop-area .person-card").forEach(card => card.remove());
   selectedId = null;
-
   updateEmptyHints();
   renderBank();
-
   feedback.className = "activity-feedback";
-
   feedback.textContent =
     "The activity has been reset. Examine the evidence and begin placing the names.";
 }
 
-
-// =========================================
-// NAVIGATION
-// =========================================
-
 function setupNavigation() {
-  const links = [
-    ...document.querySelectorAll(".nav-link")
-  ];
+  const links = [...document.querySelectorAll(".nav-link")];
+  const sections = [...document.querySelectorAll(".page-section")];
 
-  const sections = [
-    ...document.querySelectorAll(".page-section")
-  ];
+  function showSection(targetId) {
+    const targetLink = links.find(link => link.dataset.section === targetId);
+    if (!targetLink) return;
+
+    sections.forEach(section => { section.hidden = section.id !== targetId; });
+    links.forEach(link => link.classList.toggle("active", link === targetLink));
+  }
 
   links.forEach(link => {
     link.addEventListener("click", event => {
       event.preventDefault();
-
       const targetId = link.dataset.section;
-
-      sections.forEach(section => {
-        section.hidden = section.id !== targetId;
-      });
-
-      links.forEach(item => {
-        item.classList.toggle("active", item === link);
-      });
-
+      showSection(targetId);
       history.replaceState(null, "", `#${targetId}`);
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 
-  // Open the correct section if the page loads with a URL hash.
-  const initial = window.location.hash.replace("#", "");
-
-  const initialLink = links.find(
-    link => link.dataset.section === initial
-  );
-
-  if (initialLink) {
-    initialLink.click();
-  }
+  showSection(window.location.hash.slice(1) || "story");
 }
-
-
-// =========================================
-// INITIALIZE
-// =========================================
 
 renderEvidence();
 renderBank();
 setupDropZones();
 updateEmptyHints();
 setupNavigation();
-
-document
-  .getElementById("check-button")
-  .addEventListener("click", checkAnswers);
-
-document
-  .getElementById("reset-button")
-  .addEventListener("click", resetActivity);
+document.getElementById("check-button").addEventListener("click", checkAnswers);
+document.getElementById("reset-button").addEventListener("click", resetActivity);
